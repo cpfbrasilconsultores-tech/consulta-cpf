@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Painel de cadastro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Painel de cadastro</h2>
+
+<input id="cpf" placeholder="CPF">
+<input id="nascimento" type="date">
+<input id="nome" placeholder="Nome">
+<input id="cidade" placeholder="Cidade">
+
+<button onclick="salvar()">Salvar</button>
+
+<h3>Pessoas cadastradas</h3>
+
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>CPF</th>
+<th>Nome</th>
+<th>Cidade</th>
+</tr>
+</thead>
+
+<tbody id="tabela"></tbody>
+
+</table>
+
+<script>
+
+async function salvar(){
+
+const cpf = document.getElementById("cpf").value
+const nascimento = document.getElementById("nascimento").value
+const nome = document.getElementById("nome").value
+const cidade = document.getElementById("cidade").value
+
+await fetch("/api/cadastrar",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({cpf,nascimento,nome,cidade})
+})
+
+alert("Cadastro salvo")
+
+carregar()
+
+}
+
+async function carregar(){
+
+const res = await fetch("/api/listar")
+const dados = await res.json()
+
+const tabela = document.getElementById("tabela")
+tabela.innerHTML = ""
+
+dados.forEach(p => {
+
+tabela.innerHTML += `
+<tr>
+<td>${p.id}</td>
+<td>${p.cpf}</td>
+<td>${p.nome}</td>
+<td>${p.cidade}</td>
+</tr>
+`
+
+})
+
+}
+
+carregar()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Consulta de cadastro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Consulta de cadastro</h2>
+
+<input id="cpf" placeholder="CPF">
+<input id="nascimento" type="date">
+
+<button onclick="consultar()">Consultar</button>
+
+<h3>Resultado</h3>
+
+<pre id="resultado"></pre>
+
+<script>
+
+async function consultar(){
+
+const cpf = document.getElementById("cpf").value
+const nascimento = document.getElementById("nascimento").value
+
+const res = await fetch("/api/consultar",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({cpf,nascimento})
+})
+
+const data = await res.json()
+
+document.getElementById("resultado").innerText =
+JSON.stringify(data,null,2)
+
+}
+
+</script>
+
+</body>
+</html>

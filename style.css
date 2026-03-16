@@ -1,0 +1,36 @@
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:40px;
+}
+
+input{
+padding:8px;
+margin:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:8px 15px;
+background:#1a73e8;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+margin-top:20px;
+background:white;
+border-collapse:collapse;
+width:100%;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+th{
+background:#1a73e8;
+color:white;
+}
